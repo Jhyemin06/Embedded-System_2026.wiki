@@ -83,3 +83,52 @@ finally:
     led.off()
     led.close() # GPIO 자원 해제
 ```
+<img width="911" height="496" alt="Screenshot_20261004_192927_KakaoTalk" src="https://github.com/user-attachments/assets/1ea4297e-a0c3-4006-a56d-230da9fcc5cb" />
+
+# gpiozero를 이용한 LED 점멸 제어 방식 비교
+gpiozero 라이브러리를 사용하여 LED의 점멸 횟수와 주기를 제어하는 두 가지 대표적인 방식을 비교합니다.
+1. for 반복문으로 직접 제어하기
+for 반복문과 sleep() 함수를 사용하여 LED의 점멸 횟수와 주기를 직접 제어하는 방식입니다.
+
+```
+from gpiozero import LED
+from time import sleep
+
+led = LED(17)
+try:
+    for count in range(5):
+        led.on()
+        sleep(1.0)
+        led.off()
+        sleep(1.0)
+        print(count + 1)
+finally:
+    led.close()
+```
+
+## 주요 개념 및 설명
+ * 주기: 1.0초 ON + 1.0초 OFF \rightarrow 총 주기 2.0초
+ * 반복: range(5)를 사용하여 동일한 점멸 과정을 총 5회 수행
+ * 실습 참고: 0.2초 ON / 0.8초 OFF로 설정값을 변경하여 체감 차이를 비교·설명해볼 수 있습니다.
+
+2. blink() 메서드로 비동기 제어하기
+gpiozero에서 제공하는 blink() 함수를 사용하여 비동기(백그라운드) 점멸을 간결하게 구현하는 방식입니다.
+```
+from gpiozero import LED
+from signal import pause
+
+led = LED(17)
+led.blink(
+    on_time=0.2,
+    off_time=0.8
+)
+
+try:
+    pause()
+finally:
+    led.close()
+```
+## 주요 개념 및 설명
+ * 백그라운드 점멸: blink() 호출 후에도 프로그램이 블록되지 않고 다음 작업을 지속해서 수행할 수 있습니다.
+ * pause(): 프로그램을 바로 종료하지 않고 이벤트를 대기 상태로 유지합니다.
+ * 주의사항: 코드의 길이가 짧을수록 종료 조건과 자원 정리(led.close())를 더 명확하게 작성해야 합니다.
