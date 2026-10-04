@@ -47,5 +47,39 @@
 
 <img width="3154" height="2534" alt="image" src="https://github.com/user-attachments/assets/bcc5ceb4-ab6a-4504-9bad-6165d3db86b8" />
 
+## 실습 폴더 및 환경 확인
+```
+mkdir -p ~/embedded/week03
+cd ~/embedded/week03
+```
+```
+python3 --version # 파이썬 버전 확인
+python3 -c "import gpiozero; print(gpiozero.__version__)" #gpiozero 설치 확인
+```
+## 단일점등
+* LED 2초 키기
+```
+from gpiozero import LED
+from time import sleep
 
+led = LED(17)        # BCM GPIO17
+led.on()
+sleep(2)
+led.off()
+led.close()
+```
+## 안전종료
 
+```
+from gpiozero import LED
+from time import sleep
+
+led = LED(17)  # BCM GPIO17 객체 생성
+try:
+    led.on()
+    sleep(2)
+    print("LED off")
+finally:
+    led.off()
+    led.close() # GPIO 자원 해제
+```
